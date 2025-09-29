@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+    <title>Dead Concrete - Premium Streetwear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Paystack Integration -->
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    
+    <!-- Push Notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/push.js@1.0.12/lib/push.min.js"></script>
+    
+    <!-- EmailJS for email notifications -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo-container">
+                    <img src="logo.jpg" alt="Dead Concrete Logo" class="logo-img">
+                    <div class="logo-text">
+                        <h1 class="logo">DEAD CONCRETE</h1>
+                        <span class="tagline">Streetwear Redefined</span>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link" data-key="nav.home">Home</a></li>
+                <li><a href="#products" class="nav-link" data-key="nav.products">Products</a></li>
+                <li><a href="#reviews" class="nav-link" data-key="nav.reviews">Reviews</a></li>
+                <li><a href="#orders" class="nav-link" data-key="nav.orders" id="ordersLink" style="display: none;">My Orders</a></li>
+                <li><a href="#about" class="nav-link" data-key="nav.about">About</a></li>
+                <li><a href="#contact" class="nav-link" data-key="nav.contact">Contact</a></li>
+            </ul>
+            <div class="language-switcher">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="fr">🇫🇷 Français</option>
+                    <option value="tw">🇬🇭 Twi</option>
+                </select>
+            </div>
+            <div class="nav-actions">
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <span class="notification-icon">🔔</span>
+                    <span class="notification-badge" id="notificationBadge">0</span>
+                </button>
+                <button class="cart-btn" id="cartBtn">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="auth-btn" id="authBtn">Login</button>
+            </div>
+            
+            <!-- Mobile Actions Dropdown -->
+            <div class="mobile-actions-dropdown" id="mobileActionsDropdown">
+                <button class="mobile-actions-btn" id="mobileActionsBtn">
+                    <span>⚙️</span>
+                </button>
+                <div class="mobile-dropdown-menu" id="mobileDropdownMenu">
+                    <button class="mobile-dropdown-item" id="mobileDropdownCartBtn">
+                        <span class="cart-icon">🛒</span>
+                        <span>Cart</span>
+                        <span class="cart-count" id="mobileDropdownCartCount">0</span>
+                    </button>
+                    <button class="mobile-dropdown-item" id="mobileDropdownNotificationBtn">
+                        <span class="notification-icon">🔔</span>
+                        <span>Notifications</span>
+                        <span class="notification-badge" id="mobileDropdownNotificationBadge">0</span>
+                    </button>
+                    <button class="mobile-dropdown-item" id="mobileAuthBtn">Login</button>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </nav>
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-header">
+                <div class="mobile-logo">
+                    <img src="logo.jpg" alt="Dead Concrete Logo" class="mobile-logo-img">
+                    <span class="mobile-logo-text">DEAD CONCRETE</span>
+                </div>
+                <button class="mobile-menu-close" id="mobileMenuClose">&times;</button>
+            </div>
+            
+            <div class="mobile-menu-content">
+                <ul class="mobile-nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#products" class="nav-link">Products</a></li>
+                    <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                    <li><a href="#orders" class="nav-link" id="mobileOrdersLink" style="display: none;">My Orders</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                
+                <div class="mobile-menu-actions">
+                    <div class="mobile-language-switcher">
+                        <label for="mobileLanguageSelect">Language:</label>
+                        <select id="mobileLanguageSelect" class="mobile-language-select">
+                            <option value="en">🇬🇧 English</option>
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="tw">🇬🇭 Twi</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mobile-action-buttons">
+                        <button class="mobile-notification-btn" id="mobileNotificationBtn" title="Notifications">
+                            <span class="notification-icon">🔔</span>
+                            <span class="notification-badge" id="mobileNotificationBadge">0</span>
+                            <span>Notifications</span>
+                        </button>
+                        
+                        <button class="mobile-cart-btn" id="mobileCartBtn">
+                            <span class="cart-icon">🛒</span>
+                            <span class="cart-count" id="mobileCartCount">0</span>
+                            <span>Cart</span>
+                        </button>
+                        
+                        <button class="mobile-auth-btn" id="mobileAuthBtn">Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">DEAD CONCRETE</h1>
+            <p class="hero-subtitle">Premium Streetwear Collection</p>
+            <p class="hero-description">Discover our exclusive collection</p>
+            <button class="cta-btn" onclick="scrollToProducts()">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <div class="modern-carousel">
+                <div class="carousel-wrapper">
+                    <div class="carousel-slides" id="carouselSlides">
+                        <div class="carousel-slide active">
+                            <div class="slide-image">
+                                <img src="1.jpg" alt="Dead Concrete Product 1">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Premium T-Shirts</h3>
+                                <p>Streetwear Redefined</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-image">
+                                <img src="cap1.jpeg" alt="Dead Concrete Cap Collection">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Urban Caps</h3>
+                                <p>Style & Comfort</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-image">
+                                <img src="3.jpg" alt="Dead Concrete Product 3">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Dead Concrete</h3>
+                                <p>Strength Through Struggle</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-image">
+                                <img src="4.jpg" alt="Dead Concrete Product 4">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Streetwear Collection</h3>
+                                <p>Rise & Shine</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-image">
+                                <img src="5.jpg" alt="Dead Concrete Product 5">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Urban Lifestyle</h3>
+                                <p>From Streets to Success</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="slide-image">
+                                <img src="6.jpg" alt="Dead Concrete Product 6">
+                            </div>
+                            <div class="slide-content">
+                                <h3>Dead Concrete</h3>
+                                <p>Breaking Through Barriers</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation Arrows -->
+                    <button class="carousel-nav prev" id="prevBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="carousel-nav next" id="nextBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    
+                    <!-- Dots Indicator -->
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <!-- Dots will be created dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="container">
+            <h2 class="section-title">Our Collection</h2>
+            <div class="product-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="tops">Tops</button>
+                <button class="filter-btn" data-category="caps">Caps</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="orders-section">
+        <div class="container">
+            <h2 class="section-title" data-key="orders.title">My Orders</h2>
+            <div class="orders-content">
+                <div class="orders-header">
+                    <div class="orders-filters">
+                        <button class="filter-btn active" data-status="all" data-key="orders.all">All Orders</button>
+                        <button class="filter-btn" data-status="pending" data-key="orders.pending">Pending</button>
+                        <button class="filter-btn" data-status="processing" data-key="orders.processing">Processing</button>
+                        <button class="filter-btn" data-status="shipped" data-key="orders.shipped">Shipped</button>
+                        <button class="filter-btn" data-status="delivered" data-key="orders.delivered">Delivered</button>
+                        <button class="filter-btn" data-status="cancelled" data-key="orders.cancelled">Cancelled</button>
+                    </div>
+                    <button class="track-order-btn" id="trackOrderBtnHeader">
+                        <span class="track-icon">📦</span>
+                        Track Order
+                    </button>
+                </div>
+                <div class="orders-list" id="ordersList">
+                    <!-- Orders will be loaded here -->
+                </div>
+                <div class="no-orders" id="noOrders" style="display: none;">
+                    <div class="no-orders-icon">📦</div>
+                    <h3 data-key="orders.noOrders">No orders found</h3>
+                    <p data-key="orders.noOrdersDesc">You haven't placed any orders yet. Start shopping to see your orders here.</p>
+                    <button class="btn-primary" onclick="scrollToProducts()" data-key="orders.startShopping">Start Shopping</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews-section">
+        <div class="container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="reviews-stats">
+                <div class="overall-rating">
+                    <div class="rating-number">4.8</div>
+                    <div class="rating-stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <div class="rating-text">Based on 127 reviews</div>
+                </div>
+                <div class="rating-breakdown">
+                    <div class="rating-bar">
+                        <span>5★</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 85%"></div>
+                        </div>
+                        <span>85%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>4★</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 12%"></div>
+                        </div>
+                        <span>12%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>3★</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 2%"></div>
+                        </div>
+                        <span>2%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>2★</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 1%"></div>
+                        </div>
+                        <span>1%</span>
+                    </div>
+                    <div class="rating-bar">
+                        <span>1★</span>
+                        <div class="bar">
+                            <div class="fill" style="width: 0%"></div>
+                        </div>
+                        <span>0%</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reviews-grid" id="reviewsGrid">
+                <!-- Reviews will be loaded here -->
+            </div>
+            
+            <div class="review-actions">
+                <button class="btn-primary" onclick="store.showReviewForm()">Write a Review</button>
+                <button class="btn-secondary" onclick="store.loadMoreReviews()">Load More Reviews</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2 class="section-title">About Dead Concrete</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>Dead Concrete is more than a name — it's a mindset.</strong> Concrete is the hardest surface we know, and even when it looks dead or broken, it still stands.</p>
+                    <p>My brand represents strength, survival, and growth through struggle. Just like plants break through concrete, I believe greatness can rise from the hardest places.</p>
+                    <p><strong>Dead Concrete is for those who come from the streets, face the pressure, and still find a way to shine.</strong></p>
+                </div>
+                <div class="about-features">
+                    <div class="feature">
+                        <h3>💪 Strength</h3>
+                        <p>Built to withstand the pressure of the streets</p>
+                    </div>
+                    <div class="feature">
+                        <h3>🌱 Growth</h3>
+                        <p>Rising from the hardest places to shine</p>
+                    </div>
+                    <div class="feature">
+                        <h3>⚡ Survival</h3>
+                        <p>For those who face struggle and still stand</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <p>📧 Order.deadconcrete12@gmail.com</p>
+                    <p>📱 +233 257 440 091</p>
+                    <p>📍 Accra, Ghana</p>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>DEAD CONCRETE</h3>
+                    <p>Streetwear Redefined</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#products">Products</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="contact-info">
+                        <p><strong>Email:</strong> <a href="mailto:Order.deadconcrete12@gmail.com">Order.deadconcrete12@gmail.com</a></p>
+                        <p><strong>Phone:</strong> <a href="tel:+233257440091">0257440091</a></p>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/dcrt__?igsh=MWR5djNmY3oyZm9xMA%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
+                        <a href="https://vm.tiktok.com/ZMAD4kfrT/" target="_blank" rel="noopener noreferrer">TikTok</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dead Concrete. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login/Register Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <span class="close" id="closeAuth">&times;</span>
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="register">Register</button>
+            </div>
+            
+            <div class="tab-content" id="loginTab">
+                <form class="auth-form" id="loginForm">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="auth-submit-btn">Login</button>
+                </form>
+            </div>
+            
+            <div class="tab-content" id="registerTab" style="display: none;">
+                <form class="auth-form" id="registerForm">
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Phone Number" id="phoneInput" required>
+                    <input type="password" placeholder="Password" required>
+                    <input type="password" placeholder="Confirm Password" required>
+                    <button type="submit" class="auth-submit-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content cart-modal">
+            <div class="cart-header">
+                <h2>🛒 Shopping Cart</h2>
+                <span class="close" id="closeCart">&times;</span>
+            </div>
+            
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart" id="emptyCart">
+                    <div class="empty-cart-icon">🛒</div>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some Dead Concrete items to get started!</p>
+                    <button class="btn-primary" onclick="store.closeCart()">Continue Shopping</button>
+                </div>
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-header">
+                    <h3>Order Summary</h3>
+                </div>
+                <div class="summary-details">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="cartSubtotal">$0</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Shipping:</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total:</span>
+                        <span id="cartTotal">$0</span>
+                    </div>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">
+                    <span class="checkout-icon">💳</span>
+                    Proceed to Checkout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <div class="checkout-header">
+                <h2>💳 Checkout</h2>
+                <span class="close" id="closeCheckout">&times;</span>
+            </div>
+            
+            <div class="checkout-steps">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Order Details</div>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Payment</div>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Complete</div>
+                </div>
+            </div>
+            
+            <div class="checkout-content">
+                <!-- Step 1: Order Details -->
+                <div class="checkout-step" id="step1">
+                    <h3>Order Items</h3>
+                    <div class="order-items" id="orderItems">
+                        <!-- Order items will be loaded here -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-line">
+                            <span>Subtotal:</span>
+                            <span id="orderSubtotal">$0</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Shipping:</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="total-line final-total">
+                            <span>Total:</span>
+                            <span id="orderTotal">$0</span>
+                        </div>
+                    </div>
+                    <button class="proceed-payment-btn" id="proceedPaymentBtn">Proceed to Customer Details</button>
+                </div>
+                
+                <!-- Step 2: Customer Information -->
+                <div class="checkout-step" id="step2" style="display: none;">
+                    <h3>Customer Information</h3>
+                    <form id="customerForm" class="customer-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Full Name *</label>
+                                <input type="text" id="customerName" name="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address *</label>
+                                <input type="email" id="customerEmail" name="customerEmail" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number *</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerAltPhone">Alternative Phone</label>
+                                <input type="tel" id="customerAltPhone" name="customerAltPhone">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="streetAddress">Street Address / House Number *</label>
+                            <input type="text" id="streetAddress" name="streetAddress" required placeholder="e.g., House No. 123, Street Name">
+                        </div>
+                        
+                        <!-- Location Section (Separate from Address) -->
+                        <div class="location-section">
+                            <h4>📍 Location Details</h4>
+                            <div class="form-group">
+                                <label for="area">Area / Neighborhood *</label>
+                                <input type="text" id="area" name="area" required placeholder="e.g., East Legon, Osu, Adabraka">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="landmark">Nearby Landmark *</label>
+                                <input type="text" id="landmark" name="landmark" required placeholder="e.g., Near Accra Mall, Behind Shell Station, Opposite University">
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="city">City *</label>
+                                    <input type="text" id="city" name="city" required placeholder="e.g., Accra, Kumasi, Takoradi">
+                                </div>
+                                <div class="form-group">
+                                    <label for="region">Region *</label>
+                                    <select id="region" name="region" required>
+                                        <option value="">Select Region</option>
+                                        <option value="Greater Accra">Greater Accra</option>
+                                        <option value="Ashanti">Ashanti</option>
+                                        <option value="Western">Western</option>
+                                        <option value="Eastern">Eastern</option>
+                                        <option value="Central">Central</option>
+                                        <option value="Volta">Volta</option>
+                                        <option value="Northern">Northern</option>
+                                        <option value="Upper East">Upper East</option>
+                                        <option value="Upper West">Upper West</option>
+                                        <option value="Brong Ahafo">Brong Ahafo</option>
+                                        <option value="Western North">Western North</option>
+                                        <option value="Ahafo">Ahafo</option>
+                                        <option value="Bono">Bono</option>
+                                        <option value="Bono East">Bono East</option>
+                                        <option value="Oti">Oti</option>
+                                        <option value="Savannah">Savannah</option>
+                                        <option value="North East">North East</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryAddress">Complete Delivery Address (Auto-generated)</label>
+                            <textarea id="deliveryAddress" name="deliveryAddress" rows="2" readonly placeholder="This will be automatically filled based on the fields above"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryInstructions">Delivery Instructions</label>
+                            <textarea id="deliveryInstructions" name="deliveryInstructions" rows="2" placeholder="Any special delivery instructions (e.g., gate color, nearby landmark, preferred delivery time)"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryDate">Preferred Delivery Date</label>
+                            <input type="date" id="deliveryDate" name="deliveryDate">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="deliveryTime">Preferred Delivery Time</label>
+                            <select id="deliveryTime" name="deliveryTime">
+                                <option value="">Any time</option>
+                                <option value="9:00 AM - 12:00 PM">Morning (9:00 AM - 12:00 PM)</option>
+                                <option value="12:00 PM - 3:00 PM">Afternoon (12:00 PM - 3:00 PM)</option>
+                                <option value="3:00 PM - 6:00 PM">Evening (3:00 PM - 6:00 PM)</option>
+                                <option value="6:00 PM - 8:00 PM">Late Evening (6:00 PM - 8:00 PM)</option>
+                            </select>
+                        </div>
+
+                        <!-- Gift Wrapping Section -->
+                        <div class="gift-wrapping-section">
+                            <h4>🎁 Gift Options</h4>
+                            <div class="gift-options">
+                                <div class="gift-option">
+                                    <label class="gift-option-label">
+                                        <input type="checkbox" id="giftWrapping" name="giftWrapping">
+                                        <span class="gift-checkbox"></span>
+                                        <div class="gift-option-content">
+                                            <div class="gift-option-title">Gift Wrapping</div>
+                                            <div class="gift-option-description">Beautiful gift wrapping with Dead Concrete branding</div>
+                                            <div class="gift-option-price">+GHS 15</div>
+                                        </div>
+                                    </label>
+                                </div>
+                                <div class="gift-option">
+                                    <label class="gift-option-label">
+                                        <input type="checkbox" id="giftMessage" name="giftMessage">
+                                        <span class="gift-checkbox"></span>
+                                        <div class="gift-option-content">
+                                            <div class="gift-option-title">Gift Message</div>
+                                            <div class="gift-option-description">Personal message included with the gift</div>
+                                            <div class="gift-option-price">Free</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="gift-message-field" id="giftMessageField" style="display: none;">
+                                <label for="giftMessageText">Gift Message (Max 200 characters)</label>
+                                <textarea id="giftMessageText" name="giftMessageText" rows="3" maxlength="200" placeholder="Write your personal message here..."></textarea>
+                                <div class="character-count">
+                                    <span id="giftMessageCount">0</span>/200 characters
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="backToOrderBtn">Back to Order</button>
+                            <button type="submit" class="proceed-payment-btn">Proceed to Payment</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Step 3: Payment -->
+                <div class="checkout-step" id="step3" style="display: none;">
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <div class="payment-option" data-method="paystack">
+                            <div class="payment-badge">
+                                <div class="payment-icon">💳</div>
+                                <div class="payment-info">
+                                    <h5>Paystack (Card & Mobile Money)</h5>
+                                    <p>Secure online payment - Ghana & International</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-method="momo">
+                            <div class="payment-badge">
+                                <div class="payment-icon">📱</div>
+                                <div class="payment-info">
+                                    <h5>MTN Mobile Money</h5>
+                                    <p>Direct MTN MoMo payment</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-option" data-method="bank">
+                            <div class="payment-badge">
+                                <div class="payment-icon">🏦</div>
+                                <div class="payment-info">
+                                    <h5>Bank Transfer</h5>
+                                    <p>Manual bank transfer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details" id="paymentDetails" style="display: none;">
+                        <h4>Payment Instructions</h4>
+                        <div class="payment-details-text" id="paymentInstructions">
+                            <!-- Payment instructions will be loaded here -->
+                        </div>
+                        <div class="payment-steps">
+                            <h5>How to Pay:</h5>
+                            <ol id="paymentSteps">
+                                <!-- Payment steps will be loaded here -->
+                            </ol>
+                        </div>
+                        <div class="payment-note">
+                            <p><strong>Note:</strong> After making payment, send us proof of payment via WhatsApp or email to complete your order.</p>
+                        </div>
+                        <button class="complete-payment-btn" id="completePaymentBtn">Process Payment</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Complete -->
+                <div class="checkout-step" id="step3" style="display: none;">
+                    <div class="order-success">
+                        <div class="success-icon">✅</div>
+                        <h3>Order Placed Successfully!</h3>
+                        <p>Thank you for choosing Dead Concrete. Your order has been received.</p>
+                        <div class="order-info">
+                            <div class="info-item">
+                                <span>Order ID:</span>
+                                <span id="orderId">#DC-2024-001</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Total Amount:</span>
+                                <span id="finalOrderTotal">$0</span>
+                            </div>
+                            <div class="info-item">
+                                <span>Payment Method:</span>
+                                <span id="selectedPaymentMethod">-</span>
+                            </div>
+                        </div>
+                        <p class="order-note">We'll contact you within 24 hours to confirm your order and arrange delivery.</p>
+                        <button class="btn-primary" onclick="store.closeCheckout()">Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <span class="close" id="closeProduct">&times;</span>
+            <div class="product-detail" id="productDetail">
+                <!-- Product details will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Form Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content review-modal">
+            <div class="review-header">
+                <h2>Write a Review</h2>
+                <span class="close" id="closeReview">&times;</span>
+            </div>
+            <form class="review-form" id="reviewForm">
+                <div class="form-group">
+                    <label>Select Product</label>
+                    <select id="reviewProduct" required>
+                        <option value="">Choose a product...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="star-rating" id="starRating">
+                        <span class="star" data-rating="1">★</span>
+                        <span class="star" data-rating="2">★</span>
+                        <span class="star" data-rating="3">★</span>
+                        <span class="star" data-rating="4">★</span>
+                        <span class="star" data-rating="5">★</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Review Title</label>
+                    <input type="text" id="reviewTitle" placeholder="Summarize your experience..." required>
+                </div>
+                <div class="form-group">
+                    <label>Your Review</label>
+                    <textarea id="reviewText" placeholder="Tell us about your experience with this product..." rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="reviewerName" placeholder="How should we display your name?" required>
+                </div>
+                <div class="form-group">
+                    <label>Email (optional)</label>
+                    <input type="email" id="reviewerEmail" placeholder="your@email.com">
+                </div>
+                <button type="submit" class="btn-primary">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notifications Modal -->
+    <div class="modal" id="notificationsModal">
+        <div class="modal-content notifications-modal">
+            <div class="notifications-header">
+                <h2 data-key="notifications.title">Notifications</h2>
+                <span class="close" id="closeNotifications">&times;</span>
+            </div>
+            <div class="notifications-content">
+                <div class="notification-settings">
+                    <h3 data-key="notifications.settings">Notification Settings</h3>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="newArrivals" checked>
+                            <span data-key="notifications.newArrivals">New Arrivals</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="salesAlerts" checked>
+                            <span data-key="notifications.salesAlerts">Sales Alerts</span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <label>
+                            <input type="checkbox" id="orderUpdates" checked>
+                            <span data-key="notifications.orderUpdates">Order Updates</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="notifications-list" id="notificationsList">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Sharing Modal -->
+    <div class="modal" id="socialShareModal">
+        <div class="modal-content social-share-modal">
+            <div class="social-share-header">
+                <h2 data-key="social.share">Share This Product</h2>
+                <span class="close" id="closeSocialShare">&times;</span>
+            </div>
+            <div class="social-share-content">
+                <div class="share-buttons">
+                    <button class="share-btn instagram" data-platform="instagram">
+                        <span class="share-icon">📷</span>
+                        <span>Instagram</span>
+                    </button>
+                    <button class="share-btn tiktok" data-platform="tiktok">
+                        <span class="share-icon">🎵</span>
+                        <span>TikTok</span>
+                    </button>
+                    <button class="share-btn copy" data-platform="copy">
+                        <span class="share-icon">📋</span>
+                        <span data-key="social.copyLink">Copy Link</span>
+                    </button>
+                </div>
+                <div class="share-url">
+                    <input type="text" id="shareUrl" readonly>
+                    <button class="copy-url-btn" data-key="social.copy">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div class="modal" id="orderDetailsModal">
+        <div class="modal-content order-details-modal">
+            <div class="order-details-header">
+                <h2 data-key="orderDetails.title">Order Details</h2>
+                <span class="close" id="closeOrderDetails">&times;</span>
+            </div>
+            <div class="order-details-content" id="orderDetailsContent">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking Modal -->
+    <div class="modal" id="orderTrackingModal">
+        <div class="modal-content order-tracking-modal">
+            <div class="order-tracking-header">
+                <h2>📦 Track Your Order</h2>
+                <span class="close" id="closeOrderTracking">&times;</span>
+            </div>
+            <div class="order-tracking-content">
+                <div class="tracking-search">
+                    <div class="tracking-input-group">
+                        <input type="text" id="trackingNumber" placeholder="Enter your order number (e.g., DC-2024-001)" maxlength="20">
+                        <button class="track-order-btn" id="trackOrderBtn">Track Order</button>
+                    </div>
+                    <p class="tracking-help">Enter your order number to track its status and delivery progress</p>
+                </div>
+                
+                <div class="tracking-results" id="trackingResults" style="display: none;">
+                    <div class="order-info">
+                        <div class="order-number">
+                            <span>Order #</span>
+                            <span id="trackedOrderNumber">-</span>
+                        </div>
+                        <div class="order-status">
+                            <span class="status-label">Status:</span>
+                            <span class="status-badge" id="trackedOrderStatus">-</span>
+                        </div>
+                        <div class="order-date">
+                            <span>Order Date:</span>
+                            <span id="trackedOrderDate">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="tracking-timeline">
+                        <h3>Order Progress</h3>
+                        <div class="timeline" id="orderTimeline">
+                            <!-- Timeline items will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div class="tracking-actions">
+                        <button class="btn-secondary" onclick="store.closeOrderTracking()">Close</button>
+                        <button class="btn-primary" onclick="store.contactSupport()">Contact Support</button>
+                    </div>
+                </div>
+                
+                <div class="tracking-error" id="trackingError" style="display: none;">
+                    <div class="error-icon">❌</div>
+                    <h3>Order Not Found</h3>
+                    <p>We couldn't find an order with that number. Please check your order number and try again.</p>
+                    <button class="btn-primary" onclick="store.clearTracking()">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Showroom Modal -->
+    <div class="modal" id="showroomModal">
+        <div class="modal-content showroom-modal">
+            <div class="showroom-header">
+                <h2 id="showroomProductName">Product Name</h2>
+                <span class="close" id="closeShowroom">&times;</span>
+            </div>
+            <div class="showroom-content">
+                <div class="showroom-image-section">
+                    <div class="main-image-container">
+                        <img id="showroomMainImage" src="" alt="Product Image">
+                        <div class="image-overlay">
+                            <div class="view-indicator">
+                                <span id="currentView">Front View</span>
+                            </div>
+                            <div class="rotation-controls">
+                                <button class="rotate-btn" id="rotateLeft" title="Rotate Left">↶</button>
+                                <button class="rotate-btn" id="rotateRight" title="Rotate Right">↷</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails">
+                        <div class="thumbnail active" data-view="front">
+                            <img src="" alt="Front View">
+                            <span>Front</span>
+                        </div>
+                        <div class="thumbnail" data-view="back">
+                            <img src="" alt="Back View">
+                            <span>Back</span>
+                        </div>
+                        <div class="thumbnail" data-view="side">
+                            <img src="" alt="Side View">
+                            <span>Side</span>
+                        </div>
+                    </div>
+                    <div class="rotation-slider-container">
+                        <label for="rotationSlider">360° Rotation:</label>
+                        <input type="range" id="rotationSlider" min="0" max="360" value="0" step="5">
+                        <span id="rotationValue">0°</span>
+                    </div>
+                </div>
+                <div class="showroom-details">
+                    <div class="product-info">
+                        <p id="showroomDescription">Product description</p>
+                        <div class="price-section">
+                            <span class="price" id="showroomPrice">GHS 160</span>
+                        </div>
+                    </div>
+                    <div class="product-options">
+                        <div class="size-selector">
+                            <label>Sizes:</label>
+                            <div class="size-options" id="showroomSizes">
+                                <!-- Sizes will be loaded here -->
+                            </div>
+                            <button class="size-guide-btn" id="sizeGuideBtn">📏 Size Guide</button>
+                        </div>
+                        <div class="color-selector">
+                            <label>Colors:</label>
+                            <div class="color-options" id="showroomColors">
+                                <!-- Colors will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="quantity-selector">
+                            <label>Quantity:</label>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" id="decreaseQty">-</button>
+                                <span id="showroomQuantity">1</span>
+                                <button class="qty-btn" id="increaseQty">+</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="showroom-actions">
+                        <button class="add-to-cart-btn" id="addToCartFromShowroom">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="buy-now-btn" id="buyNowFromShowroom">
+                            <i class="fas fa-bolt"></i>
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="modal" id="sizeGuideModal">
+        <div class="modal-content size-guide-modal">
+            <div class="size-guide-header">
+                <h2>📏 Size Guide</h2>
+                <span class="close" id="closeSizeGuide">&times;</span>
+            </div>
+            <div class="size-guide-content">
+                <div class="size-guide-tabs">
+                    <button class="size-tab-btn active" data-category="tops">Tops</button>
+                    <button class="size-tab-btn" data-category="caps">Caps</button>
+                    <button class="size-tab-btn" data-category="accessories">Accessories</button>
+                </div>
+                
+                <div class="size-guide-tab-content">
+                    <!-- Tops Size Guide -->
+                    <div class="size-chart active" id="topsChart">
+                        <h3>T-Shirts & Hoodies</h3>
+                        <div class="size-chart-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Size</th>
+                                        <th>Chest (inches)</th>
+                                        <th>Length (inches)</th>
+                                        <th>Sleeve (inches)</th>
+                                        <th>Fit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>XS</td>
+                                        <td>32-34</td>
+                                        <td>26</td>
+                                        <td>23</td>
+                                        <td>Slim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>S</td>
+                                        <td>34-36</td>
+                                        <td>27</td>
+                                        <td>24</td>
+                                        <td>Slim</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M</td>
+                                        <td>36-38</td>
+                                        <td>28</td>
+                                        <td>25</td>
+                                        <td>Regular</td>
+                                    </tr>
+                                    <tr>
+                                        <td>L</td>
+                                        <td>38-40</td>
+                                        <td>29</td>
+                                        <td>26</td>
+                                        <td>Regular</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XL</td>
+                                        <td>40-42</td>
+                                        <td>30</td>
+                                        <td>27</td>
+                                        <td>Relaxed</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XXL</td>
+                                        <td>42-44</td>
+                                        <td>31</td>
+                                        <td>28</td>
+                                        <td>Relaxed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="size-tips">
+                            <h4>💡 Size Tips:</h4>
+                            <ul>
+                                <li>Measure your chest at the fullest point</li>
+                                <li>For a relaxed fit, go one size up</li>
+                                <li>Our shirts are pre-shrunk but may shrink slightly after first wash</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Caps Size Guide -->
+                    <div class="size-chart" id="capsChart">
+                        <h3>Caps & Hats</h3>
+                        <div class="size-chart-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Size</th>
+                                        <th>Head Circumference (inches)</th>
+                                        <th>Head Circumference (cm)</th>
+                                        <th>Fit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>S/M</td>
+                                        <td>21.5-22.5</td>
+                                        <td>55-57</td>
+                                        <td>Small to Medium</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M/L</td>
+                                        <td>22.5-23.5</td>
+                                        <td>57-60</td>
+                                        <td>Medium to Large</td>
+                                    </tr>
+                                    <tr>
+                                        <td>L/XL</td>
+                                        <td>23.5-24.5</td>
+                                        <td>60-62</td>
+                                        <td>Large to Extra Large</td>
+                                    </tr>
+                                    <tr>
+                                        <td>One Size</td>
+                                        <td>22-24</td>
+                                        <td>56-61</td>
+                                        <td>Adjustable</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="size-tips">
+                            <h4>💡 Size Tips:</h4>
+                            <ul>
+                                <li>Measure around your head where the cap will sit</li>
+                                <li>Most of our caps are adjustable with snapback or velcro</li>
+                                <li>If between sizes, choose the larger size</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Accessories Size Guide -->
+                    <div class="size-chart" id="accessoriesChart">
+                        <h3>Accessories</h3>
+                        <div class="size-chart-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th>Size</th>
+                                        <th>Dimensions</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Wristbands</td>
+                                        <td>One Size</td>
+                                        <td>7-8 inches</td>
+                                        <td>Stretchy material</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Keychains</td>
+                                        <td>One Size</td>
+                                        <td>2-3 inches</td>
+                                        <td>Standard size</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Stickers</td>
+                                        <td>Various</td>
+                                        <td>2-6 inches</td>
+                                        <td>Multiple sizes available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="size-tips">
+                            <h4>💡 Size Tips:</h4>
+                            <ul>
+                                <li>Most accessories are one-size-fits-all</li>
+                                <li>Check product descriptions for specific measurements</li>
+                                <li>Contact us if you need custom sizing</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="size-guide-footer">
+                    <p><strong>Need help?</strong> Contact us at <a href="mailto:Order.deadconcrete12@gmail.com">Order.deadconcrete12@gmail.com</a> or WhatsApp <a href="tel:+233257440091">+233 257 440 091</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
